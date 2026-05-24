@@ -5,10 +5,10 @@ spring:
     name: accounts
 
   datasource:
-    url: jdbc:h2:mem:accountsdb
-    driverClassName: org.h2.Driver
-    username: sa
-    password:
+    url: jdbc:postgresql://database-1.crygecc02ywp.us-east-2.rds.amazonaws.com:5432/postgres?sslmode=require&currentSchema=accounts
+    driverClassName: org.postgresql.Driver
+    username: postgreseazybank
+    password: <your password>
 
   h2:
     console:
@@ -16,7 +16,21 @@ spring:
       path: /h2-console
 
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
-    show-sql: true
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: accounts
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+accounts:
+  message: "Welcome to eazy bank"
+  contactDetails:
+    name: "Raghunath"
+    phoneNumber: "1234567890"

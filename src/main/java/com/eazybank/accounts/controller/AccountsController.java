@@ -1,5 +1,6 @@
 package com.eazybank.accounts.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.eazybank.accounts.constants.AccountsConstants;
+import com.eazybank.accounts.dto.AccountsContactDto;
 import com.eazybank.accounts.dto.CustomerDto;
 import com.eazybank.accounts.dto.ResponseDto;
 import com.eazybank.accounts.service.IAccountsService;
@@ -24,13 +26,20 @@ import lombok.AllArgsConstructor;
 @Validated
 @AllArgsConstructor
 public class AccountsController {
+
     private IAccountsService accountsService;
+
+    @Autowired
+    private AccountsContactDto accountsContactDto;
 
     @PostMapping("/createAccounts")
     public ResponseEntity<ResponseDto> createAccounts(@Valid @RequestBody CustomerDto customerDto) {
         // Logic to create accounts for the customer
+        accountsContactDto.message();
         accountsService.createAccount(customerDto);
-        ResponseDto response = new ResponseDto(AccountsConstants.STATUS_201, AccountsConstants.MESSAGE_201);
+        // ResponseDto response = new ResponseDto(AccountsConstants.STATUS_201,
+        // AccountsConstants.MESSAGE_201);
+        ResponseDto response = new ResponseDto(AccountsConstants.STATUS_201, accountsContactDto.message());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
